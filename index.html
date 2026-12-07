@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -8,8 +8,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="String Cup">
 <meta name="theme-color" content="#05080c">
-<title>String Cup — Ip jangi</title>
+<title>String Cup — String Battle</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="logos.js"></script>
 <meta name="x-claude-search" content="A mobile string-battle football tournament game. Two team balls bounce inside a glowing circle, pulling strings to the wall; the rival ball cuts them and the side left with no strings is out. Play knockout tournaments of top Champions League clubs or national teams with flags, or a quick 1v1 duel. Dark neon arena in the style of string circle battle videos.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -73,9 +74,9 @@ html,body{height:100%;background:#05080c;color:#e9f1f7;font-family:system-ui,-ap
 #mctl.on{display:flex}
 #mctl button{appearance:none;border:1px solid rgba(255,255,255,.18);background:rgba(10,16,22,.75);color:#fff;border-radius:12px;padding:11px 14px;font-size:14px;font-weight:700}
 #mctl button.go{width:auto;flex:1;max-width:320px;border:0;color:#041016;background:linear-gradient(90deg,#38e1ff,#ffe11a);font-size:16px}
-.tc img.sq{width:46px;height:46px;box-shadow:none;border-radius:0;margin:-5px auto 1px}
-.mr img.sq{width:24px;height:24px;margin:0 1.5px;border-radius:0}
-.champ img.sq{width:96px;height:96px;border-radius:0}
+.tc img.sq{width:48px;height:48px;box-shadow:none;border-radius:12px;margin:-6px auto 1px}
+.mr img.sq{width:26px;height:26px;margin:0 .5px;border-radius:7px}
+.champ img.sq{width:110px;height:110px;border-radius:18px}
 .tc img{image-rendering:auto}
 </style>
 </head>
@@ -88,26 +89,26 @@ html,body{height:100%;background:#05080c;color:#e9f1f7;font-family:system-ui,-ap
   <div class="logo">
     <div class="dots">● ●</div>
     <h1>STRING <b>CUP</b></h1>
-    <p>Ip jangi • jamoalar turniri</p>
+    <p>String battle • team tournament</p>
     <div id="hello" style="margin-top:10px;font-size:14px;opacity:.85"></div>
   </div>
   <div class="mbtns">
-    <button class="btn cy" onclick="openSetup('tour','club')"><span class="ic">🏆</span><span>Chempionlar Ligasi turniri<small>Yevropaning eng kuchli klublari</small></span></button>
-    <button class="btn ye" onclick="openSetup('tour','nat')"><span class="ic">🌍</span><span>Davlatlar turniri<small>Terma jamoalar, bayroqlari bilan</small></span></button>
-    <button class="btn pk" onclick="openSetup('quick','nat')"><span class="ic">⚔️</span><span>Tezkor o'yin 1 v 1<small>Istalgan ikki jamoani urishtir</small></span></button>
-    <button class="btn" onclick="toggleSound()"><span class="ic" id="sndIc">🔊</span><span id="sndTx">Ovoz: yoqilgan</span></button>
+    <button class="btn cy" onclick="openSetup('tour','club')"><span class="ic">🏆</span><span>Champions League Cup<small>Europe's strongest clubs</small></span></button>
+    <button class="btn ye" onclick="openSetup('tour','nat')"><span class="ic">🌍</span><span>World Nations Cup<small>National teams with their flags</small></span></button>
+    <button class="btn pk" onclick="openSetup('quick','nat')"><span class="ic">⚔️</span><span>Quick Match 1 v 1<small>Pick any two teams and let them fight</small></span></button>
+    <button class="btn" onclick="toggleSound()"><span class="ic" id="sndIc">🔊</span><span id="sndTx">Sound: on</span></button>
   </div>
-  <div class="foot">To'p devorga ursa — ip tortiladi. Raqib to'pi ipni kesadi.<br>Ipi qolmagan jamoa chiqib ketadi.</div>
+  <div class="foot">Ball hits the wall — a string is pulled. The rival ball cuts your strings.<br>No strings left — you're out.</div>
 </div>
 
 <!-- SETUP -->
 <div id="setup" class="screen">
   <div class="hdr"><button class="x" onclick="toMenu()">✕</button><div><div class="t" id="stT"></div><div class="s" id="stS"></div></div></div>
-  <div class="seg" id="poolSeg"><button data-p="club">Klublar (UCL)</button><button data-p="nat">Davlatlar</button></div>
-  <div class="seg" id="sizeSeg"><button data-s="8">8 jamoa</button><button data-s="16">16 jamoa</button></div>
+  <div class="seg" id="poolSeg"><button data-p="club">Clubs (UCL)</button><button data-p="nat">Nations</button></div>
+  <div class="seg" id="sizeSeg"><button data-s="8">8 teams</button><button data-s="16">16 teams</button><button data-s="32">32 teams</button></div>
   <div class="lbl" id="gridLbl"></div>
   <div class="grid" id="grid"></div>
-  <div class="dock"><div class="hint" id="stHint"></div><button class="go" id="stGo" onclick="startFromSetup()">Boshlash</button></div>
+  <div class="dock"><div class="hint" id="stHint"></div><button class="go" id="stGo" onclick="startFromSetup()">Start</button></div>
 </div>
 
 <!-- BRACKET -->
@@ -216,18 +217,18 @@ function rgbMul(hex,k){const[r,g,b]=[1,3,5].map(i=>Math.round(parseInt(hex.subst
 
 /* ================= TEAMS ================= */
 const NATIONS=[
- ['arg','Argentina','ARG',93,'#38E1FF','#FFFFFF'],['fra','Fransiya','FRA',93,'#3D7BFF','#FF4058'],
- ['esp','Ispaniya','ESP',92,'#FF3B30','#FFD000'],['eng','Angliya','ENG',91,'#FF3B4E','#E8F0FF'],
- ['bra','Braziliya','BRA',91,'#FFE11A','#22E07A'],['por','Portugaliya','POR',90,'#FF2E4D','#22E07A'],
- ['ned','Niderlandiya','NED',89,'#FF8C1A','#3D7BFF'],['ger','Germaniya','GER',89,'#FFC21A','#F2F2F2'],
- ['bel','Belgiya','BEL',87,'#FF2E3D','#FFD21A'],['ita','Italiya','ITA',87,'#2F7BFF','#22E07A'],
- ['cro','Xorvatiya','CRO',86,'#FF3B3B','#5A8BFF'],['uru','Urugvay','URU',86,'#7CCBFF','#FFFFFF'],
- ['mar','Marokash','MAR',85,'#FF3B3B','#22E07A'],['col','Kolumbiya','COL',84,'#FFD21A','#3D7BFF'],
- ['usa','AQSH','USA',83,'#5A8BFF','#FF3B4E'],['mex','Meksika','MEX',83,'#22E07A','#FF3B3B'],
- ['jpn','Yaponiya','JPN',83,'#3D6BFF','#FF3B5C'],['den','Daniya','DEN',82,'#FF3344','#FFFFFF'],
- ['sui','Shveysariya','SUI',81,'#FF2E2E','#FFFFFF'],['sen','Senegal','SEN',81,'#22E07A','#FFE11A'],
- ['tur','Turkiya','TUR',81,'#FF2E3D','#FFFFFF'],['nor','Norvegiya','NOR',81,'#FF3344','#5A8BFF'],
- ['uzb',"O'zbekiston",'UZB',79,'#1EC8FF','#22E07A'],
+ ['arg','Argentina','ARG',93,'#38E1FF','#FFFFFF'],['fra','France','FRA',93,'#3D7BFF','#FF4058'],
+ ['esp','Spain','ESP',92,'#FF3B30','#FFD000'],['eng','England','ENG',91,'#FF3B4E','#E8F0FF'],
+ ['bra','Brazil','BRA',91,'#FFE11A','#22E07A'],['por','Portugal','POR',90,'#FF2E4D','#22E07A'],
+ ['ned','Netherlands','NED',89,'#FF8C1A','#3D7BFF'],['ger','Germany','GER',89,'#FFC21A','#F2F2F2'],
+ ['bel','Belgium','BEL',87,'#FF2E3D','#FFD21A'],['ita','Italy','ITA',87,'#2F7BFF','#22E07A'],
+ ['cro','Croatia','CRO',86,'#FF3B3B','#5A8BFF'],['uru','Uruguay','URU',86,'#7CCBFF','#FFFFFF'],
+ ['mar','Morocco','MAR',85,'#FF3B3B','#22E07A'],['col','Colombia','COL',84,'#FFD21A','#3D7BFF'],
+ ['usa','USA','USA',83,'#5A8BFF','#FF3B4E'],['mex','Mexico','MEX',83,'#22E07A','#FF3B3B'],
+ ['jpn','Japan','JPN',83,'#3D6BFF','#FF3B5C'],['den','Denmark','DEN',82,'#FF3344','#FFFFFF'],
+ ['sui','Switzerland','SUI',81,'#FF2E2E','#FFFFFF'],['sen','Senegal','SEN',81,'#22E07A','#FFE11A'],
+ ['tur','Turkey','TUR',81,'#FF2E3D','#FFFFFF'],['nor','Norway','NOR',81,'#FF3344','#5A8BFF'],
+ ['uzb','Uzbekistan','UZB',79,'#1EC8FF','#22E07A'],
 ].map(([id,name,ab,r,col,alt])=>({id,name,ab,r,col,alt,type:'nat',draw:NAT[id]}));
 
 const CLUBS=[
@@ -240,7 +241,7 @@ const CLUBS=[
  ['psg','PSG','PSG',90,'#3D7BFF','#FF3B3B',1970,{p:'center',c:['#004170','#DA291C'],tc:'#fff',tr:'#E8E8E8'}],
  ['int','Inter','INT',89,'#2F8CFF','#00E0FF',1908,{p:'v',n:7,c:['#0068A8','#111111'],tc:'#fff',tr:'#D9B64C'}],
  ['lev','Leverkusen','B04',87,'#FF1F3D','#FFFFFF',1904,{p:'half',c:['#111111','#E32221'],tc:'#fff',tr:'#E8E8E8'}],
- ['atm','Atletico','ATM',87,'#FF3B3B','#5A8BFF',1903,{p:'v',n:7,c:['#CB3524','#FFFFFF'],tc:'#fff',ts:'#272E61',tr:'#E8E8E8'}],
+ ['atm','Atlético','ATM',87,'#FF3B3B','#5A8BFF',1903,{p:'v',n:7,c:['#CB3524','#FFFFFF'],tc:'#fff',ts:'#272E61',tr:'#E8E8E8'}],
  ['bvb','Dortmund','BVB',86,'#FFE600','#FFFFFF',1909,{p:'solid',c:['#FDE100'],tc:'#111',ts:'#FDE100',tr:'#222222'}],
  ['mil','AC Milan','MIL',86,'#FF2A2A','#FFFFFF',1899,{p:'v',n:7,c:['#FB090B','#111111'],tc:'#fff',tr:'#D9B64C'}],
  ['juv','Juventus','JUV',86,'#F2F2F2','#FFC93C',1897,{p:'v',n:7,c:['#111111','#FFFFFF'],tc:'#fff',ts:'#000',tr:'#D9B64C'}],
@@ -252,14 +253,36 @@ const CLUBS=[
  ['fcp','Porto','FCP',83,'#2D7BFF','#FFFFFF',1893,{p:'v',n:7,c:['#00428C','#FFFFFF'],tc:'#fff',ts:'#00428C',tr:'#D9B64C'}],
  ['aja','Ajax','AJA',82,'#FF3355','#FFFFFF',1900,{p:'center',c:['#FFFFFF','#D2122E'],tc:'#fff',ts:'#000',tr:'#E8E8E8'}],
  ['cel','Celtic','CEL',81,'#22E07A','#FFFFFF',1887,{p:'h',n:5,c:['#018749','#FFFFFF'],tc:'#fff',ts:'#00502c',tr:'#D9B64C'}],
+ ['scp','Sporting CP','SCP',84,'#22E07A','#FFFFFF',1906,{p:'h',n:5,c:['#008057','#FFFFFF'],tc:'#fff',ts:'#00502c',tr:'#D9B64C'}],
+ ['gal','Galatasaray','GS',84,'#FFB000','#FF3B30',1905,{p:'half',c:['#A90432','#FDB912'],tc:'#fff',tr:'#D9B64C'}],
+ ['fen','Fenerbahçe','FB',83,'#FFE11A','#3D7BFF',1907,{p:'v',n:5,c:['#163962','#FFED00'],tc:'#fff',tr:'#D9B64C'}],
+ ['om','Marseille','OM',83,'#2FC8FF','#FFFFFF',1899,{p:'solid',c:['#2FAEE0'],tc:'#fff',ts:'#00306b',tr:'#E8E8E8'}],
+ ['rom','Roma','ROM',83,'#FFB000','#FF3B30',1927,{p:'half',c:['#8E1F2F','#F0BC42'],tc:'#fff',tr:'#F0BC42'}],
+ ['laz','Lazio','LAZ',82,'#7CCBFF','#FFFFFF',1900,{p:'solid',c:['#87D8F7'],tc:'#fff',ts:'#0b2a4a',tr:'#D9B64C'}],
+ ['rbl','RB Leipzig','RBL',84,'#FF2E4D','#FFFFFF',2009,{p:'solid',c:['#FFFFFF'],tc:'#DD0741',ts:'#fff',tr:'#0C2043'}],
+ ['ata','Atalanta','ATA',84,'#2F7BFF','#FFFFFF',1907,{p:'v',n:5,c:['#1E71B8','#111111'],tc:'#fff',tr:'#D9B64C'}],
+ ['new','Newcastle','NEW',84,'#F2F2F2','#2EE6C5',1892,{p:'v',n:7,c:['#111111','#FFFFFF'],tc:'#fff',ts:'#000',tr:'#41B6E6'}],
+ ['psv','PSV','PSV',82,'#FF2E2E','#FFFFFF',1913,{p:'v',n:5,c:['#ED1C24','#FFFFFF'],tc:'#fff',ts:'#000',tr:'#E8E8E8'}],
+ ['fey','Feyenoord','FEY',81,'#FF2E2E','#FFFFFF',1908,{p:'half',c:['#E21B22','#FFFFFF'],tc:'#fff',ts:'#000',tr:'#E8E8E8'}],
+ ['sha','Shakhtar','SHA',79,'#FF8C1A','#FFFFFF',1936,{p:'v',n:5,c:['#F26522','#111111'],tc:'#fff',tr:'#D9B64C'}],
+ ['bru','Club Brugge','BRU',80,'#3D7BFF','#FFFFFF',1891,{p:'v',n:7,c:['#0078C1','#111111'],tc:'#fff',tr:'#D9B64C'}],
+ ['avl','Aston Villa','AVL',83,'#B0E0FF','#FF4D8D',1874,{p:'half',c:['#670E36','#95BFE5'],tc:'#FEE505',tr:'#95BFE5'}],
+ ['sev','Sevilla','SEV',80,'#FF2E2E','#FFFFFF',1890,{p:'solid',c:['#FFFFFF'],tc:'#D80027',ts:'#fff',tr:'#D80027'}],
+ ['mon','Monaco','ASM',81,'#FF2E2E','#FFFFFF',1924,{p:'half',c:['#E30613','#FFFFFF'],tc:'#fff',ts:'#000',tr:'#D9B64C'}],
 ].map(([id,name,ab,r,col,alt,year,spec])=>({id,name,ab,r,col,alt,type:'club',draw:c=>drawBadge(c,CS,spec,ab,year)}));
 
 const imgCache=new Map(), urlCache=new Map();
+const LS=window.LOGO_SPRITE||null;let logoImg=null,logoReady=false;
+function hasLogo(t){return t.type==='club'&&logoReady&&LS.keys.indexOf(t.id)>=0;}
 function teamCanvas(t){
  if(imgCache.has(t.id))return imgCache.get(t.id);
  const club=t.type==='club',w=club?CS:FW,h=club?CS:FH,cv=document.createElement('canvas');cv.width=w*RES;cv.height=h*RES;
- const c=cv.getContext('2d');c.scale(RES,RES);c.imageSmoothingQuality='high';t.draw(c,w,h);imgCache.set(t.id,cv);return cv;
+ const c=cv.getContext('2d');c.scale(RES,RES);c.imageSmoothingQuality='high';
+ if(hasLogo(t)){const i=LS.keys.indexOf(t.id),S=LS.size;c.fillStyle='#0e1218';c.fillRect(0,0,w,h);c.drawImage(logoImg,(i%LS.cols)*S,Math.floor(i/LS.cols)*S,S,S,0,0,w,h);}
+ else t.draw(c,w,h);
+ imgCache.set(t.id,cv);return cv;
 }
+if(LS){logoImg=new Image();logoImg.onload=()=>{logoReady=true;imgCache.clear();urlCache.clear();try{if(screen==='setup')renderSetup();else if(screen==='bracket')renderBracket();}catch(e){}};logoImg.src=LS.src;}
 function teamURL(t){if(!urlCache.has(t.id))urlCache.set(t.id,teamCanvas(t).toDataURL());return urlCache.get(t.id);}
 function imgTag(t){return`<img src="${teamURL(t)}" alt=""${t.type==='club'?' class="sq"':''}>`;}
 
@@ -281,7 +304,7 @@ function beep(f,d,type,v,delay){if(!soundOn||!AC)return;try{const t=AC.currentTi
 const SFX={bounce:()=>beep(520+Math.random()*260,.06,'triangle',.035),cut:()=>{beep(180,.12,'sawtooth',.045);beep(90,.16,'square',.03);haptic('impact','light')},
  win:()=>{[523,659,784,1046].forEach((f,i)=>beep(f,.22,'triangle',.06,i*.11));haptic('note','success')},start:()=>beep(880,.15,'sine',.05)};
 function toggleSound(){soundOn=!soundOn;try{localStorage.setItem('sc_snd',soundOn?'1':'0');}catch(e){}if(soundOn)initAudio();updSnd();}
-function updSnd(){$('#sndIc').textContent=soundOn?'🔊':'🔇';$('#sndTx').textContent='Ovoz: '+(soundOn?'yoqilgan':"o'chirilgan");}
+function updSnd(){$('#sndIc').textContent=soundOn?'🔊':'🔇';$('#sndTx').textContent='Sound: '+(soundOn?'on':'off');}
 updSnd();
 
 /* ================= MATCH (physics in arena units, radius = 1) ================= */
@@ -363,7 +386,8 @@ addEventListener('resize',resize);resize();
 
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 function token(c,t,x,y,r){c.save();c.beginPath();c.arc(x,y,r,0,TAU);c.clip();c.imageSmoothingQuality='high';
- if(t.type==='club'){const g=c.createRadialGradient(x,y-r*.3,0,x,y,r);g.addColorStop(0,'#26313d');g.addColorStop(1,'#05080c');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);c.drawImage(teamCanvas(t),x-r*.92,y-r*.9,r*1.84,r*1.84);}
+ if(hasLogo(t)){c.fillStyle='#0e1218';c.fillRect(x-r,y-r,2*r,2*r);c.drawImage(teamCanvas(t),x-r*1.02,y-r*1.02,r*2.04,r*2.04);}
+ else if(t.type==='club'){const g=c.createRadialGradient(x,y-r*.3,0,x,y,r);g.addColorStop(0,'#26313d');g.addColorStop(1,'#05080c');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);c.drawImage(teamCanvas(t),x-r*.92,y-r*.9,r*1.84,r*1.84);}
  else{c.drawImage(teamCanvas(t),x-r*1.5,y-r,r*3,r*2);const g=c.createRadialGradient(x-r*.35,y-r*.45,0,x,y,r*1.05);g.addColorStop(0,'rgba(255,255,255,.35)');g.addColorStop(.45,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(0,0,0,.35)');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);}
  c.restore();}
 function fmt(s){s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
@@ -384,8 +408,8 @@ function drawMatch(m,dim){
   c.font='600 10px system-ui,sans-serif';setLS(c,'2.5px');c.globalAlpha=.65;
   c.fillText(`${m.t[0].name.toUpperCase()}  VS  ${m.t[1].name.toUpperCase()}  •  ${m.label}`,W/2,L.titleY+24);c.globalAlpha=1;setLS(c,'0px');
   // status pill
-  const lead=cnt[0]===cnt[1]?'TENG':(m.t[cnt[0]>cnt[1]?0:1].name.toUpperCase()+' OLDINDA');
-  const txt=(m.golden&&!m.over?'OLTIN DAQIQA • ':'')+fmt(m.time)+'  •  '+lead;
+  const lead=cnt[0]===cnt[1]?'TIED':(m.t[cnt[0]>cnt[1]?0:1].name.toUpperCase()+' LEADS');
+  const txt=(m.golden&&!m.over?'GOLDEN TIME • ':'')+fmt(m.time)+'  •  '+lead;
   c.font='700 10.5px system-ui,sans-serif';const tw=c.measureText(txt).width+26;
   rr(c,W/2-tw/2,L.pillY-11,tw,22,11);c.fillStyle='rgba(255,255,255,.05)';c.fill();c.strokeStyle='rgba(255,255,255,.22)';c.lineWidth=1;c.stroke();
   c.fillStyle='#fff';c.fillText(txt,W/2,L.pillY+.5);
@@ -420,9 +444,9 @@ function drawMatch(m,dim){
  if(dim)return;
  // countdown
  if(m.countdown>0){const n=Math.ceil(m.countdown/.6);c.fillStyle='#fff';c.font=`800 ${R*.5}px system-ui,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.globalAlpha=.9;c.fillText(n>0?String(n):'',cx,cy);c.globalAlpha=1;}
- else if(m.time<.8){c.fillStyle='#fff';c.globalAlpha=1-m.time/.8;c.font=`800 ${R*.2}px system-ui,sans-serif`;c.textAlign='center';c.fillText('BOSHLANDI!',cx,cy);c.globalAlpha=1;}
+ else if(m.time<.8){c.fillStyle='#fff';c.globalAlpha=1-m.time/.8;c.font=`800 ${R*.2}px system-ui,sans-serif`;c.textAlign='center';c.fillText('GO!',cx,cy);c.globalAlpha=1;}
  // winner banner
- if(m.over){const w=m.winner,t1=m.t[w].name.toUpperCase()+" G'ALABA!",t2=m.label+' • '+m.score[w]+' ip qoldi';
+ if(m.over){const w=m.winner,t1=m.t[w].name.toUpperCase()+' WINS!',t2=m.label+' • '+m.score[w]+(m.score[w]===1?' string left':' strings left');
   c.font='800 17px system-ui,sans-serif';const bw=Math.max(c.measureText(t1).width,140)+44,by=cy-R-26;
   rr(c,W/2-bw/2,by-20,bw,44,10);c.fillStyle='rgba(10,10,6,.92)';c.fill();c.strokeStyle='#ffd23f';c.lineWidth=1.5;c.shadowColor='#ffd23f';c.shadowBlur=12;c.stroke();c.shadowBlur=0;
   c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(t1,W/2,by-4);c.font='600 9.5px system-ui,sans-serif';setLS(c,'1px');c.globalAlpha=.75;c.fillText(t2.toUpperCase(),W/2,by+13);c.globalAlpha=1;setLS(c,'0px');}
@@ -441,7 +465,7 @@ function drawMatch(m,dim){
   c.textAlign=i?'left':'right';c.fillStyle=col;c.font='800 24px system-ui,sans-serif';c.fillText(out?'OUT':String(cnt[i]),i?x+14:x+cw-14,cy2+ch/2+1);
   c.globalAlpha=1;}
  c.textAlign='center';c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=1;c.beginPath();c.arc(W/2,cy2+ch/2,14,0,TAU);c.stroke();c.fillStyle='rgba(255,255,255,.8)';c.font='700 11px system-ui,sans-serif';c.fillText('vs',W/2,cy2+ch/2+1);
- if(m.ctrl>=0&&!m.over&&m.time<10){c.fillStyle='rgba(255,255,255,.7)';c.font='600 12px system-ui,sans-serif';c.fillText("Ekranga bos — "+m.t[m.ctrl].name+" to'pini yo'naltir",W/2,cy2+ch+22);}
+ if(m.ctrl>=0&&!m.over&&m.time<10){c.fillStyle='rgba(255,255,255,.7)';c.font='600 12px system-ui,sans-serif';c.fillText('Tap the screen to steer the '+m.t[m.ctrl].name+' ball',W/2,cy2+ch+22);}
 }
 
 /* ================= APP STATE ================= */
@@ -457,15 +481,16 @@ $('#poolSeg').onclick=e=>{const p=e.target.dataset.p;if(!p)return;setupState.poo
 $('#sizeSeg').onclick=e=>{const s=e.target.dataset.s;if(!s)return;setupState.size=+s;renderSetup();};
 function renderSetup(){
  const S=setupState,list=S.pool==='club'?CLUBS:NATIONS;
- $('#stT').textContent=S.mode==='tour'?(S.pool==='club'?'Chempionlar Ligasi':'Davlatlar turniri'):"Tezkor o'yin 1 v 1";
- $('#stS').textContent=S.mode==='tour'?'Pley-off: yutgan keyingi bosqichga chiqadi':'Ikki jamoani tanlang';
+ $('#stT').textContent=S.mode==='tour'?(S.pool==='club'?'Champions League Cup':'World Nations Cup'):'Quick Match 1 v 1';
+ $('#stS').textContent=S.mode==='tour'?'Knockout: the winner goes through to the next round':'Choose two teams';
+ if(S.size>list.length)S.size=16;
  document.querySelectorAll('#poolSeg button').forEach(b=>b.classList.toggle('on',b.dataset.p===S.pool));
  $('#sizeSeg').style.display=S.mode==='tour'?'flex':'none';
- document.querySelectorAll('#sizeSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.s===S.size));
- $('#gridLbl').textContent=S.mode==='tour'?"O'z jamoangni tanla (ixtiyoriy)":'1-jamoa va 2-jamoani tanla';
+ document.querySelectorAll('#sizeSeg button').forEach(b=>{b.classList.toggle('on',+b.dataset.s===S.size);b.style.display=+b.dataset.s>list.length?'none':'';});
+ $('#gridLbl').textContent=S.mode==='tour'?'Pick your team (optional)':'Pick team 1 and team 2';
  $('#grid').innerHTML=list.map(t=>{const k=S.pick.indexOf(t.id);return`<div class="tc${k>=0?' sel':''}" data-id="${t.id}">${k>=0?`<span class="badge">${S.mode==='tour'?'★':k+1}</span>`:''}${imgTag(t)}<div class="n">${t.name}</div><div class="r">⚡ ${t.r}</div></div>`;}).join('');
- if(S.mode==='tour'){$('#stHint').textContent=S.pick.length?"Sening jamoang o'yinida ekranga bosib to'pni boshqarasan":"Jamoa tanlamasang — turnirni tomosha qilasan";$('#stGo').disabled=false;$('#stGo').textContent='Turnirni boshlash';}
- else{$('#stHint').textContent=S.pick.length<2?'Yana '+(2-S.pick.length)+' ta jamoa tanla':'Tayyor!';$('#stGo').disabled=S.pick.length<2;$('#stGo').textContent='Jangni boshlash';}
+ if(S.mode==='tour'){$('#stHint').textContent=S.pick.length?"In your team's matches, tap the screen to steer its ball":"No team picked — you'll watch the tournament";$('#stGo').disabled=false;$('#stGo').textContent='Start tournament';}
+ else{$('#stHint').textContent=S.pick.length<2?'Pick '+(2-S.pick.length)+' more team'+(S.pick.length===1?'':'s'):'Ready!';$('#stGo').disabled=S.pick.length<2;$('#stGo').textContent='Start battle';}
 }
 $('#grid').onclick=e=>{const el=e.target.closest('.tc');if(!el)return;const id=el.dataset.id,S=setupState,k=S.pick.indexOf(id);
  if(k>=0)S.pick.splice(k,1);else if(S.mode==='tour')S.pick=[id];else{if(S.pick.length>=2)S.pick.shift();S.pick.push(id);}renderSetup();};
@@ -475,12 +500,12 @@ function startFromSetup(){const S=setupState;
  const list=(S.pool==='club'?CLUBS:NATIONS).slice().sort((a,b)=>b.r-a.r);let teams=list.slice(0,S.size);
  const me=S.pick[0]?findTeam(S.pick[0]):null;if(me&&!teams.includes(me))teams[teams.length-1]=me;
  shuffle(teams);const r0=[];for(let i=0;i<teams.length;i+=2)r0.push({a:teams[i],b:teams[i+1],sa:0,sb:0,w:null});
- tour={title:S.pool==='club'?'Chempionlar Ligasi':'Davlatlar turniri',me:me?me.id:null,rounds:[r0],cur:0,champ:null};
+ tour={title:S.pool==='club'?'Champions League Cup':'World Nations Cup',me:me?me.id:null,rounds:[r0],cur:0,champ:null};
  openBracket();
 }
 
 /* ---------- tournament ---------- */
-function roundName(n){return n===1?'Final':n===2?'Yarim final':n===4?'Chorak final':n===8?'1/8 final':'1/'+n+' final';}
+function roundName(n){return n===1?'Final':n===2?'Semi-final':n===4?'Quarter-final':'Round of '+(n*2);}
 function nextIdx(){if(!tour||tour.champ)return -1;return tour.rounds[tour.cur].findIndex(m=>!m.w);}
 function isMe(t){return tour&&tour.me&&t&&t.id===tour.me;}
 function record(mt,m){mt.sa=m.score[0];mt.sb=m.score[1];mt.w=m.winner===0?mt.a:mt.b;advance();}
@@ -491,24 +516,24 @@ function quickSim(mt){const m=new Match(mt.a,mt.b,{headless:true});m.simulateToE
 function openBracket(){screen='bracket';match=null;$('#mctl').classList.remove('on');show('bracket');renderBracket();}
 function renderBracket(){
  const T=tour,ni=nextIdx(),rd=T.rounds[T.cur];
- $('#brT').textContent=T.title;$('#brS').textContent=T.champ?'Turnir yakunlandi':roundName(rd.length)+' • '+rd.filter(m=>m.w).length+'/'+rd.length+" o'ynaldi";
+ $('#brT').textContent=T.title;$('#brS').textContent=T.champ?'Tournament finished':roundName(rd.length)+' • '+rd.filter(m=>m.w).length+'/'+rd.length+' played';
  let h='';
- if(T.champ)h+=`<div class="champ"><div class="tr">🏆</div><div style="opacity:.7;font-size:12px;letter-spacing:2px">CHEMPION</div>${imgTag(T.champ)}<div class="cn">${T.champ.name}</div>${isMe(T.champ)?'<div style="margin-top:6px;color:#ffe11a;font-weight:700">Tabriklaymiz! Sening jamoang yutdi!</div>':''}</div>`;
- else if(T.me){const alive=T.rounds[T.cur].some(m=>(m.a.id===T.me||m.b.id===T.me)&&(!m.w||m.w.id===T.me));if(!alive)h+=`<div class="note">Jamoang chiqib ketdi — turnirni oxirigacha tomosha qilishing mumkin.</div>`;}
+ if(T.champ)h+=`<div class="champ"><div class="tr">🏆</div><div style="opacity:.7;font-size:12px;letter-spacing:2px">CHAMPION</div>${imgTag(T.champ)}<div class="cn">${T.champ.name}</div>${isMe(T.champ)?'<div style="margin-top:6px;color:#ffe11a;font-weight:700">Congratulations! Your team won the cup!</div>':''}</div>`;
+ else if(T.me){const alive=T.rounds[T.cur].some(m=>(m.a.id===T.me||m.b.id===T.me)&&(!m.w||m.w.id===T.me));if(!alive)h+=`<div class="note">Your team is out — you can still watch the rest of the tournament.</div>`;}
  h+='<div class="rounds">';
  for(let ri=T.rounds.length-1;ri>=0;ri--){const R=T.rounds[ri];h+=`<div><div class="rn">${roundName(R.length)}</div>`;
   R.forEach((m,mi)=>{const nx=ri===T.cur&&mi===ni;const row=(t,s,won)=>`<div class="mr${m.w?(won?' w':' l'):''}${isMe(t)?' me':''}">${imgTag(t)}<span class="nm">${t.name}</span><span class="sc">${m.w?s:''}</span></div>`;
    h+=`<div class="mt${nx?' next':''}">${row(m.a,m.sa,m.w===m.a)}${row(m.b,m.sb,m.w===m.b)}</div>`;});h+='</div>';}
  // upcoming placeholder rounds
- let n=T.rounds[T.rounds.length-1].length/2,fut='';while(n>=1&&!T.champ){fut=`<div><div class="rn">${roundName(n)}</div><div class="mt"><div class="tbd">Aniqlanmoqda…</div></div></div>`+fut;n/=2;}
+ let n=T.rounds[T.rounds.length-1].length/2,fut='';while(n>=1&&!T.champ){fut=`<div><div class="rn">${roundName(n)}</div><div class="mt"><div class="tbd">To be decided…</div></div></div>`+fut;n/=2;}
  h=h.replace('<div class="rounds">','<div class="rounds">'+fut);
  h+='</div>';$('#brBody').innerHTML=h;
  let d='';
- if(T.champ){d=(TG?`<button class="go" onclick="shareChamp()">📤 Natijani do'stlarga yuborish</button>`:'')+`<button class="go" onclick="openSetup('tour','${T.champ.type}')">Yangi turnir</button><button class="go sec" onclick="toMenu()">Menyu</button>`;}
+ if(T.champ){d=(TG?`<button class="go" onclick="shareChamp()">📤 Share the result with friends</button>`:'')+`<button class="go" onclick="openSetup('tour','${T.champ.type}')">New tournament</button><button class="go sec" onclick="toMenu()">Menu</button>`;}
  else{const m=rd[ni];const others=rd.filter(x=>!x.w&&!isMe(x.a)&&!isMe(x.b)).length;
-  d=`<button class="go" onclick="playNext()">▶ ${m.a.ab} – ${m.b.ab}${isMe(m.a)||isMe(m.b)?" (sen o'ynaysan)":' tomosha'}</button>`;
-  d+=`<button class="go sec" onclick="simNext()">⏩ Shu o'yinni tez natija</button>`;
-  if(others>1)d+=`<button class="go sec" onclick="simRound()">⏭ Raunddagi qolgan o'yinlarni tez o'tkazish</button>`;}
+  d=`<button class="go" onclick="playNext()">▶ ${m.a.ab} – ${m.b.ab}${isMe(m.a)||isMe(m.b)?' (you play)':' (watch)'}</button>`;
+  d+=`<button class="go sec" onclick="simNext()">⏩ Quick result for this match</button>`;
+  if(others>1)d+=`<button class="go sec" onclick="simRound()">⏭ Simulate the rest of the round</button>`;}
  $('#brDock').innerHTML=d;
  const nb=$('.mt.next');if(nb)nb.scrollIntoView({block:'center'});
 }
@@ -519,8 +544,8 @@ function simRound(){tour.rounds[tour.cur].forEach(m=>{if(!m.w&&!isMe(m.a)&&!isMe
 /* ---------- match ---------- */
 function startMatch(A,B,o){initAudio();match=new Match(A,B,{ctrl:o.ctrl,label:o.label});match.mt=o.mt||null;paused=false;screen='match';show('none');setCtl();}
 function setCtl(){const el=$('#mctl');el.classList.add('on');
- if(match.over){el.innerHTML=tour?`<button class="go" onclick="finishMatch()">Davom etish ▶</button>`:`<button class="go" onclick="startMatch(quickPair[0],quickPair[1],{ctrl:-1,label:'1 v 1 DUEL'})">↻ Qayta</button><button onclick="toMenu()">Menyu</button>`;}
- else el.innerHTML=`<button onclick="togglePause()">${paused?'▶':'❚❚'}</button><button onclick="skipMatch()">⏩ Tez natija</button><button onclick="toggleSound();setCtl()">${soundOn?'🔊':'🔇'}</button><button onclick="quitMatch()">✕</button>`;}
+ if(match.over){el.innerHTML=tour?`<button class="go" onclick="finishMatch()">Continue ▶</button>`:`<button class="go" onclick="startMatch(quickPair[0],quickPair[1],{ctrl:-1,label:'1 v 1 DUEL'})">↻ Rematch</button><button onclick="toMenu()">Menu</button>`;}
+ else el.innerHTML=`<button onclick="togglePause()">${paused?'▶':'❚❚'}</button><button onclick="skipMatch()">⏩ Skip</button><button onclick="toggleSound();setCtl()">${soundOn?'🔊':'🔇'}</button><button onclick="quitMatch()">✕</button>`;}
 function togglePause(){paused=!paused;setCtl();}
 function skipMatch(){match.simulateToEnd();match.endT=0;setCtl();}
 function quitMatch(){if(tour)openBracket();else toMenu();}
@@ -542,19 +567,19 @@ try{const ic=document.createElement('canvas');ic.width=ic.height=180;drawIcon(ic
 
 
 /* ---------- Telegram Mini App ---------- */
-// >>> SOZLASH: o'z botingiz username'i va Mini App qisqa nomi (BotFather /newapp da bergan nomingiz)
+// >>> CONFIG: bot username and Mini App short name (from BotFather /newapp)
 const TG_BOT='String_Cupbot', TG_APP='play';
 const TG=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData!==undefined&&Telegram.WebApp.platform!=='unknown')?Telegram.WebApp:null;
 function haptic(kind,v){try{if(!TG||!TG.HapticFeedback)return;kind==='impact'?TG.HapticFeedback.impactOccurred(v):TG.HapticFeedback.notificationOccurred(v);}catch(e){}}
 function shareChamp(){const t=tour&&tour.champ;if(!t)return;const me=tour.me&&t.id===tour.me;
- const text=`🏆 String Cup: ${tour.title} chempioni — ${t.name}!${me?' Men shu jamoa bilan yutdim 💪':''} Sen ham o'ynab ko'r 👇`;
+ const text=`🏆 String Cup: ${t.name} won the ${tour.title}!${me?' I won it with them 💪':''} Try it yourself 👇`;
  const url=`https://t.me/${TG_BOT}/${TG_APP}`;
  try{TG.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text));}catch(e){}}
 if(TG){
  try{TG.ready();TG.expand();}catch(e){}
  try{TG.setHeaderColor('#05080c');TG.setBackgroundColor('#05080c');}catch(e){}
  try{if(TG.isVersionAtLeast&&TG.isVersionAtLeast('7.7'))TG.disableVerticalSwipes();}catch(e){}
- try{const u=TG.initDataUnsafe&&TG.initDataUnsafe.user;if(u&&u.first_name)$('#hello').textContent='Salom, '+u.first_name+'! 👋';}catch(e){}
+ try{const u=TG.initDataUnsafe&&TG.initDataUnsafe.user;if(u&&u.first_name)$('#hello').textContent='Hi, '+u.first_name+'! 👋';}catch(e){}
  // Telegram "orqaga" tugmasi
  const updBack=()=>{try{screen==='menu'?TG.BackButton.hide():TG.BackButton.show();}catch(e){}};
  try{TG.BackButton.onClick(()=>{if(screen==='match')quitMatch();else if(screen==='bracket'||screen==='setup')toMenu();updBack();});}catch(e){}
